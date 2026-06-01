@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Salsa 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #fdf0e0;
+    --pink: #e8828a;
+    --pink-light: #f5b8bc;
+    --pink-pale: #fce8ea;
+    --mauve: #c4717a;
+    --mauve-dark: #8b4f57;
+    --text: #5a3a3a;
+    --text-light: #8a6060;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* BOW SVG decorations */
+  .bow {
+    position: absolute;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .bow svg { width: 100%; height: 100%; }
+
+  /* PAGES */
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    text-align: center;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* PAGE 1 - Opening */
+  #p1 .title {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--pink);
+    text-shadow: 0 0 30px rgba(232,130,138,0.4), 0 0 60px rgba(232,130,138,0.2);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  #p1 .subtitle {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    color: var(--mauve);
+    text-shadow: 0 0 20px rgba(196,113,122,0.3);
+    margin-bottom: 30px;
+  }
+  #p1 .caption {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 35px;
+    font-weight: 300;
+  }
+
+  /* PAGE 2 - Confirmation */
+  #p2 .big-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    font-weight: 700;
+    color: var(--pink);
+    line-height: 1.4;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  #p2 .sub {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  /* PAGE 3+ - Content pages */
+  .content-box {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 35px 40px;
+    max-width: 750px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(196,113,122,0.12);
+    border: 1px solid rgba(255,255,255,0.8);
+    max-height: 75vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink-light) transparent;
+    text-align: left;
+  }
+  .content-box::-webkit-scrollbar { width: 4px; }
+  .content-box::-webkit-scrollbar-thumb { background: var(--pink-light); border-radius: 4px; }
+
+  .page-label {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--pink);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .page-heading {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 700;
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .content-box p {
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .content-box p:last-child { margin-bottom: 0; }
+  .remind-list {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+  .remind-list li {
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    color: var(--text);
+    line-height: 1.9;
+    padding-left: 20px;
+    position: relative;
+  }
+  .remind-list li::before {
+    content: '🎀';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+    top: 4px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 6px;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: var(--pink-light);
+    color: var(--mauve-dark);
+    box-shadow: 0 4px 16px rgba(232,130,138,0.3);
+  }
+  .btn-primary:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(232,130,138,0.4); }
+  .btn-secondary {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,130,138,0.3);
+  }
+  .btn-secondary:hover { transform: scale(1.05); }
+  .btn-nope {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,130,138,0.3);
+    position: relative;
+  }
+
+  .btn-row {
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  /* Floating bows background */
+  .bg-bow {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+
+  /* LAST PAGE */
+  #p9 .heart-text {
+    font-family: 'Sacramento', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--pink);
+    text-shadow: 0 0 30px rgba(232,130,138,0.3);
+    margin-bottom: 10px;
+  }
+  #p9 .sign {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 20px;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* Falling hearts */
+  .heart-fall {
+    position: fixed;
+    top: -30px;
+    font-size: 1.5rem;
+    animation: fallDown 5s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes fallDown {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Scroll hint */
+  .scroll-hint {
+    font-size: 0.75rem;
+    color: var(--pink-light);
+    margin-top: 8px;
+    text-align: center;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  /* Page indicator dots */
+  .dots {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--mauve); width: 18px; border-radius: 3px; }
+
+  /* Bow SVG */
+  .bow-svg { fill: var(--mauve); }
+  /* Music player */
+  .music-bar {
+    position: fixed;
+    bottom: 50px;
+    right: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 8px 14px;
+    box-shadow: 0 4px 16px rgba(196,113,122,0.2);
+    border: 1px solid rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .music-bar:hover { transform: scale(1.04); }
+  .music-icon { font-size: 1rem; animation: spin 3s linear infinite; }
+  .music-icon.paused { animation-play-state: paused; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .music-label {
+    font-size: 0.7rem;
+    color: var(--mauve);
+    font-weight: 600;
+    max-width: 130px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Hidden YouTube iframe -->
+<iframe id="ytPlayer" width="0" height="0" style="position:absolute;visibility:hidden"
+  src="https://www.youtube.com/embed/UTg_Cw9LxDQ?autoplay=1&loop=1&playlist=UTg_Cw9LxDQ&controls=0&enablejsapi=1&start=36"
+  allow="autoplay" frameborder="0"></iframe>
+
+<!-- Music bar -->
+<div class="music-bar" onclick="toggleMusic()">
+  <span class="music-icon" id="musicIcon">🎵</span>
+  <span class="music-label">Terima Kasih Sudah Bertahan — Nadin Amizah</span>
+</div>
+
+
+<!-- Background bows (fixed) -->
+<svg class="bg-bow" style="top:2%;left:2%;width:110px" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+<svg class="bg-bow" style="top:2%;right:2%;width:90px;opacity:0.25" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+<svg class="bg-bow" style="bottom:5%;left:3%;width:75px;opacity:0.2" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+<svg class="bg-bow" style="bottom:3%;right:5%;width:100px;opacity:0.15" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+<svg class="bg-bow" style="top:45%;left:1%;width:60px;opacity:0.12" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+<svg class="bg-bow" style="top:40%;right:1%;width:65px;opacity:0.12" viewBox="0 0 120 80"><path class="bow-svg" d="M60,40 C40,20 5,10 10,35 C15,55 45,45 60,40 Z M60,40 C80,20 115,10 110,35 C105,55 75,45 60,40 Z M60,40 C55,30 58,10 60,5 C62,10 65,30 60,40 Z"/></svg>
+
+<!-- PAGE 1: Opening -->
+<div class="page active" id="p1">
+  <div class="title">haii saa</div>
+  <div class="subtitle">maaf telat ya</div>
+  <div class="caption">i hope you like this just mini gift from me. — ciinum 🎀</div>
+  <button class="btn btn-primary" onclick="goTo(2)">lanjut ✨</button>
+</div>
+
+<!-- PAGE 2: Confirmation -->
+<div class="page" id="p2">
+  <div class="big-text">Please make sure you're<br>happy to see<br>this little gift from me.</div>
+  <div class="sub">🐱 pilih dulu ya~</div>
+  <div>
+    <button class="btn btn-primary" onclick="goTo(3)">lanjut</button>
+    <button class="btn btn-nope" id="noBtn">gamau ah</button>
+  </div>
+</div>
+
+<!-- PAGE 3: About Salsa -->
+<div class="page" id="p3">
+  <div class="content-box">
+    <div class="page-label">introducing</div>
+    <div class="page-heading">About Salsa</div>
+    <p>Aku membuatnya karena terkadang orang-orang baik perlu diingatkan bahwa mereka berharga.</p>
+    <p>Dan kebetulan, aku punya seorang teman yang sering terlalu keras pada dirinya sendiri, terlalu banyak berpikir, dan sering lupa melihat betapa hebat dirinya dari sudut pandang orang lain.</p>
+    <p>Jadi anggap saja ini sebagai pengingat kecil. Pengingat bahwa ada seseorang yang bangga punya teman sepertimu. Itulah aku, <em>"cinum"</em> 🤍</p>
+    <p style="color:var(--mauve); font-size:0.85rem; font-style:italic; text-align:center; margin-top:8px;">makasi suda sempet hadir di hari hariku yang suram ini, makasi suda selalu mengajakku ke jalan yg lurus walau aku masi ngalor ngidul 💕</p>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(4)">lanjut</button></div>
+</div>
+
+<!-- PAGE 4: Fi yang sebenarnya -->
+<div class="page" id="p4">
+  <div class="content-box">
+    <div class="page-heading">Fi Yang Sebenarnya Ak Udah Bilang Berkali Kali ke Kamu</div>
+    <p>Jujur ya, sampai sekarang aku masih heran kok bisa sedeket ini sama kamu. Dulu aku ngira kamu itu orang yang susah didekati, pendiem, judes, dan lebih suka sendiri. Tapi ternyata setelah kenal lebih jauh, kamu justru salah satu orang yang paling baik yang pernah aku temui. Emang sih, kadang mukamu terlihat jutek, jawabannya singkat, dan kesannya galak. Tapi di balik itu semua, kamu selalu peduli sama orang-orang di sekitarmu dengan caramu sendiri.</p>
+    <p>Aku bersyukur banget bisa jadi temanmu. Dari yang awalnya cuma kenal biasa, sampai akhirnya bisa cerita apa aja, dari hal penting sampai hal yang benar-benar nggak jelas dan ngalor-ngidul. Anehnya, obrolan random itu justru jadi salah satu hal yang paling aku suka. Rasanya nyaman aja bisa ngobrol sama kamu tanpa harus jaim.</p>
+    <div class="scroll-hint">scroll down ↓</div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(5)">lanjut</button></div>
+</div>
+
+<!-- PAGE 5: Buat Salsa part 1 -->
+<div class="page" id="p5">
+  <div class="content-box">
+    <div class="page-heading">Buat Salsa 🤍</div>
+    <p style="color:var(--mauve); font-style:italic; text-align:center; margin-bottom:18px;">Dan ada satu hal lagi yang pengen aku bilang ke kamu.<br>Terima kasih ya, sudah hadir di hidupku.</p>
+    <p>Jujur, kalau aku diberi kesempatan mengulang pertemanan ini di kehidupan mana pun, aku rasa aku akan tetap memilih kamu untuk jadi temanku. Dari sekian banyak orang yang mungkin bisa aku kenal, aku tetap akan memilih kamu.</p>
+    <p>Mungkin kedengarannya berlebihan, tapi kamu memang punya tempat yang spesial buatku. Kamu adalah salah satu "rumah" yang selalu bisa aku pulangi. Tempat yang bikin aku merasa didengar, dipahami, dan diterima apa adanya.</p>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(6)">lanjut</button></div>
+</div>
+
+<!-- PAGE 6: Buat Salsa part 2 -->
+<div class="page" id="p6">
+  <div class="content-box">
+    <div class="page-heading">Buat Salsa 🧡</div>
+    <p>Terima kasih karena sudah menemani hari-hariku yang kadang terasa suram. Terima kasih untuk semua obrolan kita, dari yang penting sampai yang benar-benar nggak jelas arahnya. Terima kasih karena sudah mau mendengarkan segala cerita yang aku bawa, keluh kesahku, overthinking-ku, tangisanku yang kadang nggak jelas alasannya, dan semua hal yang mungkin melelahkan untuk didengar.</p>
+    <p>Terima kasih karena selama ini kamu selalu menyediakan ruang untukku bercerita. Mungkin kamu nggak sadar, tapi banyak hari yang terasa lebih ringan karena ada kamu.</p>
+    <p>Tetap jadi Salsa yang aku kenal ya. Salsa yang mungkin terlihat judes di luar, yang pendiam, yang suka memendam banyak hal di kepalanya, tapi sebenarnya punya hati yang baik dan hangat. Jangan merasa harus berubah menjadi orang lain hanya karena keadaan atau karena bertemu orang-orang baru.</p>
+    <p>Aku harap dunia selalu baik sama kamu. Dan kalau suatu hari dunia terasa terlalu berat, semoga kamu ingat kalau akan selalu ada orang yang bersyukur pernah mengenalmu, termasuk aku.</p>
+    <div class="scroll-hint">scroll down ↓</div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(7)">lanjut</button></div>
+</div>
+
+<!-- PAGE 7: Lanjutan -->
+<div class="page" id="p7">
+  <div class="content-box">
+    <p>Aku nggak pernah bilang ini sebelumnya, tapi terima kasih karena sudah bertahan sampai hari ini. Terima kasih karena tetap menjadi dirimu sendiri meskipun hidup nggak selalu mudah buatmu. Aku bangga sama kamu, lebih dari yang mungkin pernah aku ucapkan.</p>
+    <p>Kalau suatu saat nanti kita sibuk dengan kehidupan masing-masing, aku harap kamu tetap ingat bahwa pernah ada masa di mana kita bisa ngobrol ngalor-ngidul berjam-jam tanpa tujuan. Dan percayalah, masa-masa itu akan selalu jadi kenangan yang aku simpan baik-baik.</p>
+    <p>Aku nggak cuma berterima kasih karena kamu mau mendengarkan ceritaku. Aku berterima kasih karena kamu hadir. Karena tanpa sadar, kamu sudah jadi bagian dari hari-hariku.</p>
+    <p style="color:var(--mauve); font-size:0.85rem; font-style:italic; text-align:right; margin-top:4px;">— form ; NUM 🎀</p>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(8)">lanjut</button></div>
+</div>
+
+<!-- PAGE 8: Remind sebelum KKN -->
+<div class="page" id="p8">
+  <div class="content-box">
+    <div class="page-label">remind buatmu</div>
+    <div class="page-heading">sebelum kkn saa..... 🌱</div>
+    <ul class="remind-list">
+      <li>Kamu nggak harus berubah jadi orang yang ekstrovert mentok cuma karena masuk lingkungan baru.</li>
+      <li>Kamu nggak harus selalu memulai obrolan duluan.</li>
+      <li>Kamu nggak harus bikin semua orang suka sama kamu.</li>
+      <li>Kamu nggak harus jadi yang paling aktif di kelompok.</li>
+      <li>Kamu nggak harus memaksakan diri ketika capek.</li>
+      <li>Yang perlu kamu lakukan cuma jadi diri sendiri dan berusaha semampumu.</li>
+    </ul>
+    <p>Aku tahu kamu sering kepikiran banyak hal sebelum sesuatu terjadi. Kadang bahkan skenario yang belum tentu terjadi sudah dipikirkan duluan. Tapi ingat, banyak hal yang kamu khawatirkan sekarang kemungkinan besar tidak akan terjadi seperti yang ada di kepalamu.</p>
+    <p>KKN itu bukan ujian untuk jadi orang paling ekstrovert. KKN itu tentang belajar, beradaptasi, dan bekerja sama. Dan aku yakin kamu bisa melakukan itu. 💕</p>
+    <div class="scroll-hint">scroll down ↓</div>
+  </div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goTo(9)">lanjut</button></div>
+</div>
+
+<!-- PAGE 9: Closing -->
+<div class="page" id="p9">
+  <div class="heart-text">oke, thank u sa 🤍</div>
+  <div style="font-size:0.95rem; color:var(--text-light); margin-bottom:30px; font-style:italic;">maaf ya temenmu ini kadang suka alay gini</div>
+  <div style="font-size:0.8rem; color:var(--mauve); margin-bottom:30px; font-style:italic; opacity:0.8;">maaf kalau jawabanku ngalor ngidul ya soalnya jam jam rawan bikinnya (jam 2 pagi kebawah) 🐱</div>
+  <button class="btn btn-secondary" onclick="sendHug()">virtual hug buat kamu 🫂</button>
+  <div class="sign">— ciinum, yang bangga banget punya temen kayak kamu 🎀</div>
+</div>
+
+<!-- Page dots -->
+<div class="dots" id="dots"></div>
+
+<script>
+  const totalPages = 9;
+  let current = 1;
+
+  // Build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 1; i <= totalPages; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    d.id = 'dot' + i;
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    document.getElementById('p' + current).classList.remove('active');
+    document.getElementById('dot' + current).classList.remove('active');
+    current = n;
+    document.getElementById('p' + n).classList.add('active');
+    document.getElementById('dot' + n).classList.add('active');
+  }
+
+  // "Gamau ah" button runs away
+  const noBtn = document.getElementById('noBtn');
+  let escapeCount = 0;
+  noBtn.addEventListener('mouseover', () => {
+    escapeCount++;
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 60;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noBtn.style.transition = 'left 0.3s, top 0.3s';
+  });
+  // "gamau ah" never works — clicking it does nothing
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); });
+
+  // Virtual hug - falling hearts
+  function sendHug() {
+    const emojis = ['🤍', '💕', '🎀', '✨', '💗', '🌸'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-fall';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = (Math.random() * 20 + 12) + 'px';
+        h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, i * 80);
+    }
+  }
+
+  // Music toggle
+  let playing = true;
+  function toggleMusic() {
+    const iframe = document.getElementById('ytPlayer');
+    const icon = document.getElementById('musicIcon');
+    if (playing) {
+      iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      icon.classList.add('paused');
+      icon.textContent = '🎵';
+    } else {
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      icon.classList.remove('paused');
+    }
+    playing = !playing;
+  }
+
+</script>
+</body>
+</html>
